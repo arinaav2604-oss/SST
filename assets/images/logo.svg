@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="200" height="120">
+  <!-- SafeSenseTech Logo SVG Recreation -->
+  <!-- Geometric SS mark with dot accents -->
+  <defs>
+    <linearGradient id="navyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a3a5c;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#001A3F;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="shineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2a5a8c;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#001225;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer S shape - top -->
+  <rect x="52" y="8"  width="56" height="10" rx="1" fill="url(#navyGrad)"/>
+  <rect x="52" y="8"  width="10" height="28" rx="1" fill="url(#navyGrad)"/>
+  <rect x="52" y="26" width="56" height="10" rx="1" fill="url(#navyGrad)"/>
+  <rect x="98" y="26" width="10" height="28" rx="1" fill="url(#navyGrad)"/>
+  <rect x="52" y="44" width="56" height="10" rx="1" fill="url(#navyGrad)"/>
+
+  <!-- Inner S shape - offset -->
+  <rect x="66" y="22" width="40" height="8" rx="1" fill="url(#shineGrad)"/>
+  <rect x="66" y="22" width="8"  height="22" rx="1" fill="url(#shineGrad)"/>
+  <rect x="66" y="36" width="40" height="8" rx="1" fill="url(#shineGrad)"/>
+  <rect x="98" y="36" width="8"  height="22" rx="1" fill="url(#shineGrad)"/>
+  <rect x="66" y="50" width="40" height="8" rx="1" fill="url(#shineGrad)"/>
+
+  <!-- Dot accent top right -->
+  <circle cx="116" cy="12" r="6" fill="#001A3F"/>
+  <!-- Dot accent bottom left -->
+  <circle cx="44"  cy="52" r="5" fill="#001A3F"/>
+
+  <!-- Wordmark: SAFESENSETECH -->
+  <text x="100" y="88"
+        font-family="'Open Sans', Montserrat, Arial Black, sans-serif"
+        font-size="16"
+        font-weight="800"
+        letter-spacing="3"
+        text-anchor="middle"
+        fill="#001A3F">SAFESENSETECH</text>
+</svg>

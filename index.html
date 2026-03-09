@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeSenseTech Services Pvt Ltd — Structured Surveillance & Managed Offshore Operations</title>
+  <meta name="description" content="SafeSenseTech Services Pvt Ltd — Operational environments built for clarity, control, and measurable performance." />
+
+  <!--
+    TYPOGRAPHY NOTE:
+    ─────────────────────────────────────────────────────────
+    LOGO FONT ANALYSIS (based on the uploaded logo):
+    • The wordmark "SAFESENSETECH" uses a Bold Sans-Serif,
+      closest match: Montserrat ExtraBold / Bebas Neue Pro
+      or a custom geometric sans. The letterforms are tight,
+      all-caps, with uniform stroke weight — corporate & strong.
+
+    WEBSITE FONTS (as requested — Open Sans, free/commercial):
+    • Headings  : Open Sans (700, 800) — pairs well with logo's
+                  geometric character; clean, professional, legible
+    • Body       : Open Sans (400, 500) — excellent readability
+    • Mono/Labels: DM Mono (kept for code-style eyebrows/labels)
+    ─────────────────────────────────────────────────────────
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── RESET & TOKENS ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:       #001A3F;
+      --secondary:     #D9E3E8;
+      --text:          #1E293B;
+      --accent:        #0047AB;
+      --accent-light:  #1a5fc8;
+      --white:         #ffffff;
+      --muted:         #64748B;
+      --border:        #C8D6DD;
+      --surface:       #F4F7F9;
+      --gold:          #C8A94A;
+      --gold-dim:      rgba(200,169,74,.15);
+
+      /* ── TYPOGRAPHY: Open Sans throughout ── */
+      --font-display:  'Open Sans', sans-serif;   /* headings — 700/800 */
+      --font-body:     'Open Sans', sans-serif;   /* body — 400/500/600 */
+      --font-mono:     'DM Mono', monospace;      /* labels, eyebrows   */
+
+      --nav-h:         72px;
+      --max-w:         1200px;
+      --section-py:    104px;
+      --radius:        4px;
+      --radius-lg:     12px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a   { text-decoration: none; color: inherit; }
+
+    /* ─── LAYOUT UTILITIES ───────────────────────────────────────────── */
+    .container {
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: 32px;
+    }
+    .section          { padding-block: var(--section-py); }
+    .section--dark    { background: var(--primary); color: var(--white); }
+    .section--surface { background: var(--surface); }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .eyebrow::before { content:''; display:block; width:28px; height:1px; background:var(--accent); }
+    .eyebrow--light  { color:#7ab3f0; }
+    .eyebrow--light::before { background:#7ab3f0; }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3.8vw, 42px);
+      font-weight: 800;
+      line-height: 1.18;
+      color: var(--primary);
+      margin-bottom: 20px;
+      letter-spacing: -.01em;
+    }
+    .section--dark .section-title { color: var(--white); }
+
+    .section-sub { font-size: 16.5px; color: var(--muted); max-width: 600px; line-height: 1.8; font-weight: 400; }
+    .section--dark .section-sub { color: #94afc4; }
+
+    .divider { width: 48px; height: 3px; background: var(--accent); margin-bottom: 32px; }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px;
+      font-family: var(--font-body); font-size: 14px; font-weight: 700;
+      letter-spacing: .06em; text-transform: uppercase;
+      border-radius: var(--radius); cursor: pointer;
+      transition: all .25s ease; border: none;
+    }
+    .btn-primary { background: var(--accent); color: var(--white); }
+    .btn-primary:hover { background: var(--accent-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,71,171,.3); }
+    .btn-outline { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,.4); }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,.08); }
+
+    /* ─── IMAGE PLACEHOLDERS ─────────────────────────────────────────── */
+    .img-placeholder {
+      background: linear-gradient(135deg,#e2eaf0 0%,#c8d6dd 100%);
+      border-radius: var(--radius);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 8px;
+      color: var(--muted);
+      font-family: var(--font-mono); font-size: 10px;
+      letter-spacing: .1em; text-transform: uppercase; text-align: center;
+      border: 2px dashed var(--border);
+    }
+    .img-placeholder::before {
+      content:'';
+      display:block; width:32px; height:32px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748B'%3E%3Crect x='3' y='3' width='18' height='18' rx='2' stroke-width='1.5'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5' stroke-width='1.5'/%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m21 15-5-5L5 21'/%3E%3C/svg%3E") center/contain no-repeat;
+      opacity:.4;
+    }
+    .img-placeholder--dark {
+      background: linear-gradient(135deg,rgba(0,26,63,.5) 0%,rgba(0,71,171,.18) 100%);
+      border-color: rgba(255,255,255,.1); color: rgba(255,255,255,.35);
+    }
+    .img-placeholder--dark::before { filter: invert(1); }
+
+    /* ─── NAVBAR ─────────────────────────────────────────────────────── */
+    .nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      height: var(--nav-h); display:flex; align-items:center;
+      transition: background .35s ease, box-shadow .35s ease;
+    }
+    .nav.scrolled {
+      background: rgba(0,26,63,.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(255,255,255,.06);
+    }
+    .nav__inner { display:flex; align-items:center; justify-content:space-between; width:100%; }
+
+    /* Logo */
+    .nav__logo { display:flex; align-items:center; gap:12px; }
+    .nav__logo-img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+      /* white/light version on dark navbar background */
+      filter: brightness(0) invert(1);
+    }
+    .nav__logo-text { display:flex; flex-direction:column; gap:1px; }
+    .nav__logo-mark {
+      font-family: var(--font-display);
+      font-size: 18px; font-weight: 800;
+      color: var(--white);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .nav__logo-mark span { color: var(--gold); }
+    .nav__logo-sub {
+      font-family: var(--font-mono); font-size:8px;
+      letter-spacing:.18em; color:rgba(255,255,255,.38); text-transform:uppercase;
+    }
+
+    .nav__links { display:flex; align-items:center; gap:32px; list-style:none; }
+    .nav__links a {
+      font-size:13px; font-weight:600;
+      color:rgba(255,255,255,.72);
+      letter-spacing:.05em; text-transform:uppercase;
+      transition:color .2s; position:relative;
+    }
+    .nav__links a::after { content:''; position:absolute; bottom:-3px; left:0; width:0; height:1.5px; background:var(--gold); transition:width .25s ease; }
+    .nav__links a:hover { color:var(--white); }
+    .nav__links a:hover::after { width:100%; }
+    .nav__cta { padding:10px 22px; font-size:12px; }
+
+    .nav__burger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+    .nav__burger span { display:block; width:24px; height:1.5px; background:var(--white); transition:all .3s ease; }
+
+    /* ─── HERO ───────────────────────────────────────────────────────── */
+    .hero {
+      min-height:100vh; background:var(--primary);
+      position:relative; display:flex; align-items:center; overflow:hidden;
+    }
+    .hero::before {
+      content:''; position:absolute; inset:0;
+      background-image: linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px), linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+      background-size:80px 80px; pointer-events:none;
+    }
+    .hero__bg-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.08; }
+    .hero__shape  { position:absolute; right:-60px; top:0; width:55%; height:100%; background:linear-gradient(135deg,rgba(0,71,171,.18) 0%,rgba(0,71,171,.04) 100%); clip-path:polygon(18% 0,100% 0,100% 100%,0% 100%); pointer-events:none; }
+    .hero__ring-1 { position:absolute; right:0; bottom:0; width:340px; height:340px; border:1px solid var(--gold-dim); border-radius:50%; pointer-events:none; }
+    .hero__ring-2 { position:absolute; right:80px; bottom:60px; width:220px; height:220px; border:1px solid rgba(200,169,74,.2); border-radius:50%; pointer-events:none; }
+
+    .hero__content { position:relative; z-index:2; max-width:680px; animation:fadeUp .9s ease both; }
+    .hero__tag {
+      display:inline-flex; align-items:center; gap:10px;
+      background:rgba(0,71,171,.22); border:1px solid rgba(0,71,171,.4); border-radius:2px;
+      padding:6px 14px; font-family:var(--font-mono); font-size:10px;
+      letter-spacing:.18em; text-transform:uppercase; color:#7ab3f0; margin-bottom:32px;
+    }
+    .hero__tag::before { content:''; width:6px; height:6px; border-radius:50%; background:#7ab3f0; animation:pulse 2s infinite; }
+
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(34px,5.5vw,66px);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--white);
+      letter-spacing: -.01em;
+      margin-bottom: 28px;
+    }
+    .hero__title em { font-style:normal; color:var(--gold); }
+
+    .hero__sub { font-size:17px; color:rgba(217,227,232,.75); line-height:1.8; margin-bottom:44px; max-width:520px; font-weight:400; }
+    .hero__actions { display:flex; gap:16px; flex-wrap:wrap; }
+
+    .hero__stats { position:absolute; bottom:48px; right:0; z-index:2; display:flex; animation:fadeUp .9s .3s ease both; }
+    .hero__stat  { padding:28px 36px; border-left:1px solid rgba(255,255,255,.07); text-align:center; }
+    .hero__stat:first-child { border-left:none; }
+    .hero__stat-n { font-family:var(--font-display); font-size:34px; font-weight:800; color:var(--white); line-height:1; margin-bottom:6px; }
+    .hero__stat-n span { color:var(--gold); }
+    .hero__stat-l { font-family:var(--font-mono); font-size:10px; letter-spacing:.15em; text-transform:uppercase; color:rgba(255,255,255,.38); }
+
+    /* ─── ABOUT ──────────────────────────────────────────────────────── */
+    .about__grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+    .about__photo { width:100%; aspect-ratio:4/3; border-radius:var(--radius-lg); object-fit:cover; }
+    .about__card {
+      background:var(--primary); color:var(--white);
+      border-radius:var(--radius-lg); padding:44px;
+      position:relative; overflow:hidden; margin-top:24px;
+    }
+    .about__card::before { content:''; position:absolute; top:0; right:0; width:200px; height:200px; background:radial-gradient(circle at top right,rgba(0,71,171,.45),transparent 70%); }
+    .about__card-eyebrow { font-family:var(--font-mono); font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:18px; }
+    .about__card-quote { font-family:var(--font-display); font-size:19px; font-weight:700; line-height:1.5; color:var(--white); margin-bottom:16px; position:relative; z-index:1; }
+    .about__card-text  { font-size:14px; color:rgba(255,255,255,.68); line-height:1.8; position:relative; z-index:1; }
+
+    .about__pillars { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:32px; }
+    .about__pillar { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px; transition:border-color .2s, transform .2s; }
+    .about__pillar:hover { border-color:var(--accent); transform:translateY(-3px); }
+    .about__pillar-icon  { font-size:22px; margin-bottom:10px; }
+    .about__pillar-title { font-size:13px; font-weight:700; color:var(--primary); margin-bottom:6px; }
+    .about__pillar-text  { font-size:12.5px; color:var(--muted); line-height:1.6; }
+
+    /* ─── APPROACH ───────────────────────────────────────────────────── */
+    .approach__intro { max-width:640px; margin-bottom:60px; }
+    .approach__steps { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--border); border-radius:var(--radius-lg); overflow:hidden; }
+    .approach__step  { background:var(--white); padding:48px 40px; position:relative; transition:background .25s; }
+    .approach__step:hover { background:var(--surface); }
+    .approach__step-num   { font-family:var(--font-display); font-size:64px; font-weight:800; color:var(--secondary); line-height:1; margin-bottom:18px; letter-spacing:-.04em; }
+    .approach__step-phase {
+      font-family:var(--font-mono); font-size:10px; letter-spacing:.22em; text-transform:uppercase;
+      color:var(--accent); margin-bottom:14px; display:flex; align-items:center; gap:8px;
+    }
+    .approach__step-phase::before { content:''; display:block; width:16px; height:1px; background:var(--accent); }
+    .approach__step-title { font-family:var(--font-display); font-size:22px; font-weight:800; color:var(--primary); margin-bottom:14px; }
+    .approach__step-text  { font-size:14px; color:var(--muted); line-height:1.75; }
+    .approach__step-bar   { position:absolute; bottom:0; left:0; height:3px; background:var(--accent); width:0; transition:width .4s ease; }
+    .approach__step:hover .approach__step-bar { width:100%; }
+
+    /* ─── SERVICES ───────────────────────────────────────────────────── */
+    .services__header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:56px; gap:32px; }
+    .services__grid   { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+    .service-card {
+      background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--radius-lg); padding:44px;
+      position:relative; overflow:hidden; transition:border-color .3s, transform .3s;
+    }
+    .service-card:hover { border-color:rgba(0,71,171,.5); transform:translateY(-4px); }
+    .service-card::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(0,71,171,.08) 0%,transparent 60%); opacity:0; transition:opacity .3s; }
+    .service-card:hover::before { opacity:1; }
+    .service-card--featured {
+      grid-column:span 2; display:grid; grid-template-columns:1fr 1fr; gap:48px;
+      background:rgba(0,71,171,.1); border-color:rgba(0,71,171,.25);
+    }
+    .service-card__img  { width:100%; aspect-ratio:16/9; border-radius:var(--radius); object-fit:cover; margin-top:24px; }
+    .service-card__badge { font-family:var(--font-mono); font-size:9.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); background:rgba(200,169,74,.1); border:1px solid rgba(200,169,74,.2); padding:4px 10px; border-radius:2px; display:inline-block; margin-bottom:22px; }
+    .service-card__icon  { width:48px; height:48px; background:rgba(0,71,171,.22); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:18px; }
+    .service-card__title { font-family:var(--font-display); font-size:20px; font-weight:800; color:var(--white); margin-bottom:14px; line-height:1.3; }
+    .service-card__text  { font-size:14px; color:rgba(217,227,232,.65); line-height:1.75; margin-bottom:26px; }
+    .service-card__cap-label { font-family:var(--font-mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:18px; }
+    .service-card__list  { list-style:none; display:flex; flex-direction:column; gap:10px; }
+    .service-card__list li { font-size:13.5px; color:rgba(217,227,232,.75); display:flex; align-items:center; gap:10px; }
+    .service-card__list li::before { content:''; display:block; width:4px; height:4px; border-radius:50%; background:var(--gold); flex-shrink:0; }
+    .service-card__note { font-size:12px; color:rgba(217,227,232,.38); margin-top:18px; line-height:1.6; }
+
+    /* ─── INDUSTRIES ─────────────────────────────────────────────────── */
+    .industries__grid { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; }
+    .industry-card {
+      background:var(--white); border:1px solid var(--border); border-radius:var(--radius);
+      padding:28px 20px; text-align:center;
+      transition:border-color .2s, transform .2s, box-shadow .2s;
+    }
+    .industry-card:hover { border-color:var(--accent); transform:translateY(-4px); box-shadow:0 12px 32px rgba(0,71,171,.1); }
+    .industry-card__icon { font-size:28px; margin-bottom:12px; line-height:1; }
+    .industry-card__name { font-size:12.5px; font-weight:700; color:var(--primary); line-height:1.4; }
+
+    /* ─── GOVERNANCE ─────────────────────────────────────────────────── */
+    .governance__grid   { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+    .governance__list   { list-style:none; display:flex; flex-direction:column; gap:18px; margin-top:36px; }
+    .governance__item   { display:flex; align-items:flex-start; gap:16px; padding:22px; background:var(--surface); border-radius:var(--radius); border-left:3px solid var(--accent); transition:transform .2s; }
+    .governance__item:hover { transform:translateX(6px); }
+    .governance__item-icon  { font-size:20px; flex-shrink:0; margin-top:2px; }
+    .governance__item-title { font-size:14px; font-weight:700; color:var(--primary); margin-bottom:4px; }
+    .governance__item-text  { font-size:13px; color:var(--muted); line-height:1.6; }
+    .governance__visual { background:var(--primary); border-radius:var(--radius-lg); padding:48px; position:relative; overflow:hidden; }
+    .governance__visual::after { content:''; position:absolute; top:-60px; right:-60px; width:240px; height:240px; border:1px solid var(--gold-dim); border-radius:50%; }
+    .governance__caption { font-family:var(--font-mono); font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:32px; position:relative; z-index:1; }
+    .governance__metric { border-bottom:1px solid rgba(255,255,255,.07); padding-block:20px; display:flex; justify-content:space-between; align-items:center; position:relative; z-index:1; }
+    .governance__metric:first-of-type { padding-top:0; }
+    .governance__metric:last-of-type  { border-bottom:none; padding-bottom:0; }
+    .governance__metric-label { font-size:13.5px; color:rgba(255,255,255,.58); }
+    .governance__metric-value { font-family:var(--font-display); font-size:16px; font-weight:700; color:var(--white); }
+    .governance__metric-value span { color:var(--gold); }
+    .governance__note { margin-top:32px; padding:18px 20px; background:rgba(0,71,171,.15); border-radius:var(--radius); border:1px solid rgba(0,71,171,.25); font-size:13px; color:rgba(255,255,255,.52); line-height:1.7; position:relative; z-index:1; }
+
+    /* ─── WHY CHOOSE ─────────────────────────────────────────────────── */
+    .why__grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .why-card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius-lg); padding:36px 32px; transition:box-shadow .25s, transform .25s; }
+    .why-card:hover { box-shadow:0 16px 40px rgba(0,71,171,.1); transform:translateY(-4px); }
+    .why-card__num   { font-family:var(--font-display); font-size:48px; font-weight:800; color:var(--secondary); line-height:1; margin-bottom:16px; }
+    .why-card__title { font-size:14.5px; font-weight:700; color:var(--primary); margin-bottom:10px; }
+    .why-card__text  { font-size:13.5px; color:var(--muted); line-height:1.7; }
+
+    /* ─── CONTACT ────────────────────────────────────────────────────── */
+    .contact__grid { display:grid; grid-template-columns:1fr 1.4fr; gap:72px; align-items:start; }
+    .contact__info-title { font-family:var(--font-display); font-size:clamp(26px,3.5vw,36px); font-weight:800; color:var(--white); line-height:1.25; margin-bottom:20px; }
+    .contact__info-text  { font-size:15px; color:rgba(217,227,232,.62); line-height:1.8; margin-bottom:40px; }
+    .contact__details    { display:flex; flex-direction:column; gap:20px; }
+    .contact__detail     { display:flex; align-items:center; gap:14px; }
+    .contact__detail-icon  { width:40px; height:40px; background:rgba(0,71,171,.3); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+    .contact__detail-label { font-family:var(--font-mono); font-size:10px; letter-spacing:.15em; text-transform:uppercase; color:rgba(255,255,255,.32); margin-bottom:3px; }
+    .contact__detail-value { font-size:14.5px; color:rgba(255,255,255,.78); font-weight:500; }
+
+    .contact__form { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); border-radius:var(--radius-lg); padding:44px; }
+    .form__row   { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .form__group { margin-bottom:20px; }
+    .form__label { display:block; font-size:11px; font-weight:700; letter-spacing:.08em; color:rgba(217,227,232,.55); text-transform:uppercase; margin-bottom:8px; }
+    .form__input, .form__select, .form__textarea {
+      width:100%; padding:13px 16px;
+      background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1);
+      border-radius:var(--radius); color:var(--white);
+      font-family:var(--font-body); font-size:14px;
+      transition:border-color .2s, background .2s; outline:none;
+    }
+    .form__input::placeholder, .form__textarea::placeholder { color:rgba(255,255,255,.22); }
+    .form__input:focus, .form__select:focus, .form__textarea:focus { border-color:var(--accent); background:rgba(0,71,171,.08); }
+    .form__select option { background:var(--primary); }
+    .form__textarea { resize:vertical; min-height:120px; }
+    .form__submit { width:100%; padding:15px; font-size:13px; letter-spacing:.08em; }
+    .form__note   { text-align:center; margin-top:14px; font-size:12px; color:rgba(255,255,255,.28); }
+    .form__success { display:none; text-align:center; padding:48px 24px; }
+    .form__success.show { display:block; }
+    .form__success-icon  { font-size:48px; margin-bottom:16px; }
+    .form__success-title { font-family:var(--font-display); font-size:24px; font-weight:800; color:var(--white); margin-bottom:12px; }
+    .form__success-text  { font-size:14px; color:rgba(217,227,232,.55); }
+
+    /* ─── FOOTER ─────────────────────────────────────────────────────── */
+    .footer { background:#000d1f; padding-block:64px 32px; }
+    .footer__top { display:grid; grid-template-columns:1.6fr 1fr 1fr; gap:64px; margin-bottom:48px; padding-bottom:48px; border-bottom:1px solid rgba(255,255,255,.06); }
+    .footer__logo-img { height:36px; width:auto; object-fit:contain; filter:brightness(0) invert(1); margin-bottom:12px; display:block; }
+    .footer__brand-name { font-family:var(--font-display); font-size:16px; font-weight:800; color:var(--white); letter-spacing:.04em; text-transform:uppercase; }
+    .footer__brand-name span { color:var(--gold); }
+    .footer__brand-sub  { font-family:var(--font-mono); font-size:8.5px; letter-spacing:.15em; text-transform:uppercase; color:rgba(255,255,255,.28); margin-bottom:14px; }
+    .footer__brand-text { font-size:13px; color:rgba(255,255,255,.38); line-height:1.75; }
+    .footer__col-title  { font-size:10.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.45); margin-bottom:20px; }
+    .footer__links      { list-style:none; display:flex; flex-direction:column; gap:12px; }
+    .footer__links a    { font-size:13px; color:rgba(255,255,255,.38); transition:color .2s; }
+    .footer__links a:hover { color:var(--white); }
+    .footer__bottom { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+    .footer__copy   { font-size:12px; color:rgba(255,255,255,.22); }
+    .footer__legal  { display:flex; gap:24px; list-style:none; }
+    .footer__legal a { font-size:12px; color:rgba(255,255,255,.22); transition:color .2s; }
+    .footer__legal a:hover { color:rgba(255,255,255,.5); }
+
+    /* ─── MOBILE NAV ─────────────────────────────────────────────────── */
+    .nav__mobile { display:none; position:fixed; top:var(--nav-h); left:0; right:0; background:rgba(0,26,63,.98); backdrop-filter:blur(20px); padding:24px 32px 32px; z-index:99; border-top:1px solid rgba(255,255,255,.05); flex-direction:column; gap:4px; }
+    .nav__mobile.open { display:flex; }
+    .nav__mobile a { padding:14px 0; font-size:14px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:rgba(255,255,255,.72); border-bottom:1px solid rgba(255,255,255,.05); transition:color .2s; }
+    .nav__mobile a:last-child { border-bottom:none; }
+    .nav__mobile a:hover { color:var(--white); }
+
+    /* ─── ANIMATIONS ─────────────────────────────────────────────────── */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:none;} }
+    @keyframes pulse  { 0%,100%{opacity:1;transform:scale(1);}50%{opacity:.45;transform:scale(.75);} }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+    .reveal-d1 { transition-delay:.1s; }
+    .reveal-d2 { transition-delay:.2s; }
+    .reveal-d3 { transition-delay:.3s; }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────────────── */
+    @media (max-width:1024px) {
+      .industries__grid { grid-template-columns:repeat(3,1fr); }
+      .why__grid        { grid-template-columns:repeat(2,1fr); }
+    }
+    @media (max-width:960px) {
+      :root { --section-py:72px; }
+      .nav__links,.nav__cta { display:none; }
+      .nav__burger { display:flex; }
+      .about__grid,.governance__grid,.contact__grid { grid-template-columns:1fr; gap:40px; }
+      .services__grid { grid-template-columns:1fr; }
+      .service-card--featured { grid-column:span 1; grid-template-columns:1fr; gap:28px; }
+      .approach__steps { grid-template-columns:1fr; }
+      .hero__stats { position:static; margin-top:48px; flex-wrap:wrap; }
+      .hero__stat  { flex:1 1 120px; }
+      .services__header { flex-direction:column; align-items:flex-start; }
+      .footer__top { grid-template-columns:1fr; gap:36px; }
+      .industries__grid { grid-template-columns:repeat(2,1fr); }
+      .why__grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:600px) {
+      .container { padding-inline:20px; }
+      .about__pillars { grid-template-columns:1fr; }
+      .contact__form  { padding:28px 20px; }
+      .form__row { grid-template-columns:1fr; }
+      .industries__grid { grid-template-columns:repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══════════════════════════════════════════════════════ -->
+<nav class="nav" id="nav" aria-label="Primary navigation">
+  <div class="container nav__inner">
+
+    <a href="#home" class="nav__logo" aria-label="SafeSenseTech — Home">
+      <!--
+        LOGO SLOT (Navbar)
+        Replace the <img> src with your logo file.
+        The filter:brightness(0) invert(1) CSS makes any dark logo appear white on the dark navbar.
+        If your logo is already white/light, remove the filter from .nav__logo-img in CSS.
+        Example: <img src="assets/images/logo.svg" alt="SafeSenseTech" class="nav__logo-img">
+      -->
+      <img src="assets/images/logo.svg" alt="SafeSenseTech" class="nav__logo-img"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+      <div class="nav__logo-text">
+        <span class="nav__logo-mark">Safe<span>Sense</span>Tech</span>
+        <span class="nav__logo-sub">Services Pvt Ltd</span>
+      </div>
+    </a>
+
+    <ul class="nav__links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#industries">Industries</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary nav__cta">Begin Transition</a>
+    <button class="nav__burger" id="burger" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<nav class="nav__mobile" id="mobileMenu" aria-label="Mobile navigation">
+  <a href="#about"      class="mob-link">About</a>
+  <a href="#services"   class="mob-link">Services</a>
+  <a href="#industries" class="mob-link">Industries</a>
+  <a href="#why"        class="mob-link">Why Us</a>
+  <a href="#contact"    class="mob-link">Contact</a>
+</nav>
+
+
+<!-- ═══ HERO ═════════════════════════════════════════════════════════ -->
+<header class="hero" id="home" aria-labelledby="hero-heading">
+  <!-- SLOT 2: Hero background — src="assets/images/hero-bg.jpg" -->
+  <img class="hero__bg-img" src="assets/images/hero-bg.jpg" alt="" aria-hidden="true"
+       onerror="this.style.display='none'" />
+  <div class="hero__shape" aria-hidden="true"></div>
+  <div class="hero__ring-1" aria-hidden="true"></div>
+  <div class="hero__ring-2" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="hero__content">
+      <div class="hero__tag">Structured Surveillance &amp; Managed Offshore Operations</div>
+      <h1 class="hero__title" id="hero-heading">
+        Structured<br/>Surveillance.<br/>
+        <em>Professionally Managed</em><br/>
+        Offshore Operations.
+      </h1>
+      <p class="hero__sub">
+        Operational environments built for clarity, control, and measurable performance.
+      </p>
+      <div class="hero__actions">
+        <a href="#services" class="btn btn-primary">Explore Services</a>
+        <a href="#contact"  class="btn btn-outline">Begin Your Transition</a>
+      </div>
+    </div>
+    <div class="hero__stats" aria-label="Key operational statistics">
+      <div class="hero__stat">
+        <div class="hero__stat-n">24<span>/7</span></div>
+        <div class="hero__stat-l">Surveillance</div>
+      </div>
+      <div class="hero__stat">
+        <div class="hero__stat-n">100<span>%</span></div>
+        <div class="hero__stat-l">Governed Delivery</div>
+      </div>
+      <div class="hero__stat">
+        <div class="hero__stat-n">5<span>+</span></div>
+        <div class="hero__stat-l">Sectors Served</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<!-- ═══ ABOUT ═════════════════════════════════════════════════════════ -->
+<section class="section" id="about" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="about__grid">
+      <div class="reveal">
+        <!-- SLOT 3: About/team photo — src="assets/images/about-team.jpg" -->
+        <div class="img-placeholder about__photo" style="aspect-ratio:4/3;"
+             aria-label="Image placeholder: About / Team photo">About / Team Photo</div>
+        <div class="about__card">
+          <div class="about__card-eyebrow">// Our Foundation</div>
+          <p class="about__card-quote">"Operational performance at SafeSenseTech is engineered — not incidental."</p>
+          <p class="about__card-text">Every engagement begins with structured visibility through defined KPIs, measurable outputs, and documented service frameworks. Governance is embedded into execution via structured Statements of Work, transition methodologies, and role-based accountability.</p>
+        </div>
+      </div>
+      <div class="reveal reveal-d1">
+        <div class="eyebrow">Who We Are</div>
+        <h2 class="section-title" id="about-heading">Operations-Focused. Governance-Led. Measurably Delivered.</h2>
+        <div class="divider"></div>
+        <p class="section-sub">SafeSenseTech Services Pvt Ltd is an operations-focused services organization built on discipline, governance, and measurable performance.</p>
+        <p class="section-sub" style="margin-top:16px;">Established through structured surveillance and control-room environments, SafeSenseTech developed its foundation in precision monitoring, escalation management, and operational accountability.</p>
+        <p class="section-sub" style="margin-top:16px;">Today, SafeSenseTech extends that operational rigor into professionally managed service environments, supporting enterprises with structured operational frameworks designed for clarity, control, and sustainable performance. We build governed operating environments that enable businesses to scale confidently with transparency and stability.</p>
+        <div class="about__pillars">
+          <div class="about__pillar"><div class="about__pillar-icon">📐</div><div class="about__pillar-title">Structured Visibility</div><div class="about__pillar-text">Defined KPIs, measurable outputs, and documented service frameworks from day one.</div></div>
+          <div class="about__pillar"><div class="about__pillar-icon">🔒</div><div class="about__pillar-title">Governance Embedded</div><div class="about__pillar-text">Structured Statements of Work, transition methodologies, and role-based accountability.</div></div>
+          <div class="about__pillar"><div class="about__pillar-icon">⚙️</div><div class="about__pillar-title">Technology-Supported</div><div class="about__pillar-text">Technology supports delivery — it does not replace professional judgment.</div></div>
+          <div class="about__pillar"><div class="about__pillar-icon">👁️</div><div class="about__pillar-title">Professional Oversight</div><div class="about__pillar-text">Professional oversight remains central to all critical outputs.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ APPROACH ══════════════════════════════════════════════════════ -->
+<section class="section section--surface" aria-labelledby="approach-heading">
+  <div class="container">
+    <div class="approach__intro reveal">
+      <div class="eyebrow">Our Approach</div>
+      <h2 class="section-title" id="approach-heading">The MSD Continuous Improvement Model</h2>
+      <p class="section-sub">Operational performance at SafeSenseTech is engineered — not incidental. A three-phase delivery framework built for sustainable, measurable performance.</p>
+    </div>
+    <div class="approach__steps reveal reveal-d1">
+      <div class="approach__step">
+        <div class="approach__step-num">01</div>
+        <div class="approach__step-phase">Phase One</div>
+        <h3 class="approach__step-title">Monitor</h3>
+        <p class="approach__step-text">Structured visibility through defined KPIs, reporting dashboards, and measurable controls ensuring leadership transparency.</p>
+        <div class="approach__step-bar"></div>
+      </div>
+      <div class="approach__step">
+        <div class="approach__step-num">02</div>
+        <div class="approach__step-phase">Phase Two</div>
+        <h3 class="approach__step-title">Stabilize</h3>
+        <p class="approach__step-text">Governance-led execution supported by documented SOPs, escalation protocols, role-based accountability, and continuity safeguards.</p>
+        <div class="approach__step-bar"></div>
+      </div>
+      <div class="approach__step">
+        <div class="approach__step-num">03</div>
+        <div class="approach__step-phase">Phase Three</div>
+        <h3 class="approach__step-title">Drive</h3>
+        <p class="approach__step-text">Controlled performance refinement through workflow enhancements and professional validation of critical outputs.</p>
+        <div class="approach__step-bar"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ SERVICES ══════════════════════════════════════════════════════ -->
+<section class="section section--dark" id="services" aria-labelledby="services-heading">
+  <div class="container">
+    <div class="services__header">
+      <div>
+        <div class="eyebrow eyebrow--light">What We Offer</div>
+        <h2 class="section-title" id="services-heading">Two Operational Divisions.<br/>One Standard of Excellence.</h2>
+      </div>
+      <p class="section-sub" style="max-width:340px;flex-shrink:0;">Structured service delivery spanning professionally managed offshore operations and foundational surveillance environments.</p>
+    </div>
+    <div class="services__grid">
+      <!-- MSD -->
+      <div class="service-card service-card--featured reveal">
+        <div>
+          <div class="service-card__badge">Primary Division</div>
+          <div class="service-card__icon">🏗️</div>
+          <h3 class="service-card__title">Managed Service Delivery (MSD)</h3>
+          <p class="service-card__text">SafeSenseTech Managed Service Delivery (MSD) provides structured offshore operational environments designed for clarity, control, and measurable performance.</p>
+          <!-- SLOT 5: MSD photo — src="assets/images/service-msd.jpg" -->
+          <div class="img-placeholder img-placeholder--dark service-card__img"
+               aria-label="Image placeholder: MSD service photo">MSD Service Photo</div>
+        </div>
+        <div>
+          <div class="service-card__cap-label">Service Capabilities</div>
+          <ul class="service-card__list">
+            <li>Finance &amp; Revenue Operations</li>
+            <li>Compliance &amp; Documentation Operations</li>
+            <li>Business Support &amp; Administrative Operations</li>
+            <li>Healthcare Revenue Cycle Management<em style="color:var(--gold);font-size:11px;display:block;margin-top:2px;">(Specialized Capability)</em></li>
+          </ul>
+          <p class="service-card__note">Specialized capabilities are available for regulated and documentation-intensive sectors requiring enhanced governance and reporting discipline.</p>
+          <a href="#contact" class="btn btn-primary" style="margin-top:28px;">Enquire About MSD</a>
+        </div>
+      </div>
+      <!-- Surveillance -->
+      <div class="service-card reveal reveal-d1">
+        <div class="service-card__badge">Foundational Division</div>
+        <div class="service-card__icon">📡</div>
+        <h3 class="service-card__title">Surveillance &amp; Remote Monitoring</h3>
+        <p class="service-card__text">Structured monitoring environments built for operational control, real-time visibility, and disciplined escalation management.</p>
+        <!-- SLOT 6: Control room photo — src="assets/images/surveillance.jpg" -->
+        <div class="img-placeholder img-placeholder--dark service-card__img"
+             style="margin-bottom:24px;" aria-label="Image placeholder: Control room photo">Control Room / Surveillance Photo</div>
+        <ul class="service-card__list">
+          <li>24/7 E-Surveillance Monitoring</li>
+          <li>Alarm &amp; Event Monitoring</li>
+          <li>Control Room Operations</li>
+          <li>Incident Reporting &amp; Escalation Management</li>
+          <li>Remote Infrastructure Supervision</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ INDUSTRIES ════════════════════════════════════════════════════ -->
+<section class="section section--surface" id="industries" aria-labelledby="industries-heading">
+  <div class="container">
+    <div class="reveal" style="max-width:640px;margin-bottom:48px;">
+      <div class="eyebrow">Who We Serve</div>
+      <h2 class="section-title" id="industries-heading">Industries We Serve</h2>
+      <p class="section-sub">SafeSenseTech supports growth-oriented and regulated environments including the following sectors.</p>
+    </div>
+    <div class="industries__grid reveal reveal-d1">
+      <div class="industry-card"><div class="industry-card__icon">🏦</div><div class="industry-card__name">Financial Services &amp; FinTech</div></div>
+      <div class="industry-card"><div class="industry-card__icon">🏥</div><div class="industry-card__name">Healthcare Practices &amp; Clinics</div></div>
+      <div class="industry-card"><div class="industry-card__icon">💼</div><div class="industry-card__name">Professional Services Firms</div></div>
+      <div class="industry-card"><div class="industry-card__icon">🛡️</div><div class="industry-card__name">Security &amp; Infrastructure Services</div></div>
+      <div class="industry-card"><div class="industry-card__icon">📦</div><div class="industry-card__name">E-Commerce &amp; Growth-Stage Enterprises</div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ GOVERNANCE ════════════════════════════════════════════════════ -->
+<section class="section" id="governance" aria-labelledby="governance-heading">
+  <div class="container">
+    <div class="governance__grid">
+      <div class="reveal">
+        <div class="eyebrow">Governance &amp; Data Security</div>
+        <h2 class="section-title" id="governance-heading">Governance &amp; Data Security Embedded in Every Engagement</h2>
+        <div class="divider"></div>
+        <p class="section-sub">Governance is embedded into SafeSenseTech delivery environments through documented procedures, structured oversight, and measurable performance controls.</p>
+        <ul class="governance__list" aria-label="Governance features">
+          <li class="governance__item"><span class="governance__item-icon">🔐</span><div><div class="governance__item-title">Role-Based Access Controls</div><div class="governance__item-text">Strict role-defined access management with system-level accountability at every operational tier.</div></div></li>
+          <li class="governance__item"><span class="governance__item-icon">🌐</span><div><div class="governance__item-title">Secure System Access Management</div><div class="governance__item-text">Controlled, auditable access to all operational systems and service environments.</div></div></li>
+          <li class="governance__item"><span class="governance__item-icon">📋</span><div><div class="governance__item-title">Defined Data Handling Protocols</div><div class="governance__item-text">Secure, documented procedures covering every data touchpoint across your operation.</div></div></li>
+          <li class="governance__item"><span class="governance__item-icon">🔺</span><div><div class="governance__item-title">Escalation Matrices &amp; Risk Mitigation Frameworks</div><div class="governance__item-text">Pre-defined escalation paths and risk frameworks that prevent operational gaps before they occur.</div></div></li>
+        </ul>
+        <p style="font-size:13.5px;color:var(--muted);margin-top:24px;line-height:1.7;">Enhanced governance controls are applied for regulated and documentation-intensive sectors.</p>
+      </div>
+      <div class="governance__visual reveal reveal-d1">
+        <div class="governance__caption">// Delivery Standards</div>
+        <div class="governance__metric"><span class="governance__metric-label">Governance Embedded in Delivery</span><span class="governance__metric-value">✔ <span>Active</span></span></div>
+        <div class="governance__metric"><span class="governance__metric-label">Visibility Without Micromanagement</span><span class="governance__metric-value">✔ <span>Active</span></span></div>
+        <div class="governance__metric"><span class="governance__metric-label">Professional Oversight</span><span class="governance__metric-value">✔ <span>Active</span></span></div>
+        <div class="governance__metric"><span class="governance__metric-label">Controlled Transition Methodology</span><span class="governance__metric-value">✔ <span>Active</span></span></div>
+        <div class="governance__metric"><span class="governance__metric-label">Documentation-Intensive Ready</span><span class="governance__metric-value">✔ <span>Active</span></span></div>
+        <div class="governance__metric"><span class="governance__metric-label">Institutional Stability</span><span class="governance__metric-value">✔ <span>Active</span></span></div>
+        <div class="governance__note">Enhanced governance controls are applied for regulated and documentation-intensive sectors.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ WHY CHOOSE ════════════════════════════════════════════════════ -->
+<section class="section section--surface" id="why" aria-labelledby="why-heading">
+  <div class="container">
+    <div class="reveal" style="max-width:640px;margin-bottom:56px;">
+      <div class="eyebrow">Why Choose SafeSenseTech</div>
+      <h2 class="section-title" id="why-heading">Built Different. Delivered with Discipline.</h2>
+      <p class="section-sub">Six structural advantages that distinguish SafeSenseTech from conventional service providers.</p>
+    </div>
+    <div class="why__grid reveal reveal-d1">
+      <div class="why-card"><div class="why-card__num">01</div><div class="why-card__title">Governance Embedded in Delivery</div><div class="why-card__text">Defined SOPs and measurable accountability built into every engagement — not applied as an afterthought.</div></div>
+      <div class="why-card"><div class="why-card__num">02</div><div class="why-card__title">Visibility Without Micromanagement</div><div class="why-card__text">Structured reporting and review cycles that give leadership full transparency without operational friction.</div></div>
+      <div class="why-card"><div class="why-card__num">03</div><div class="why-card__title">Professional Oversight</div><div class="why-card__text">Technology supports delivery — professionals validate. Critical outputs remain under expert review at all times.</div></div>
+      <div class="why-card"><div class="why-card__num">04</div><div class="why-card__title">Controlled Transition Methodology</div><div class="why-card__text">Stabilization before scale. Every engagement follows a structured onboarding methodology that prevents early failure.</div></div>
+      <div class="why-card"><div class="why-card__num">05</div><div class="why-card__title">Designed for Documentation-Intensive Environments</div><div class="why-card__text">Purpose-built for regulated, compliance-heavy, and documentation-intensive sectors requiring enhanced governance.</div></div>
+      <div class="why-card"><div class="why-card__num">06</div><div class="why-card__title">Institutional Stability with Growth Orientation</div><div class="why-card__text">The operational discipline of an institution combined with the agility required to support enterprise growth.</div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ CONTACT ═══════════════════════════════════════════════════════ -->
+<section class="section section--dark" id="contact" aria-labelledby="contact-heading">
+  <div class="container">
+    <div class="contact__grid">
+      <div class="reveal">
+        <div class="eyebrow eyebrow--light">Begin Your Transition</div>
+        <h2 class="contact__info-title" id="contact-heading">Ready to Build a Governed Operating Environment?</h2>
+        <p class="contact__info-text">SafeSenseTech delivers structured surveillance and professionally managed service environments designed to support measurable growth.</p>
+        <div class="contact__details">
+          <div class="contact__detail">
+            <div class="contact__detail-icon">📧</div>
+            <div><div class="contact__detail-label">Email</div><div class="contact__detail-value">info@safesensetech.com</div></div>
+          </div>
+          <div class="contact__detail">
+            <div class="contact__detail-icon">📍</div>
+            <div><div class="contact__detail-label">Operations</div><div class="contact__detail-value">India — Offshore Managed Services</div></div>
+          </div>
+          <div class="contact__detail">
+            <div class="contact__detail-icon">🕐</div>
+            <div><div class="contact__detail-label">Availability</div><div class="contact__detail-value">24/7 Surveillance Operations</div></div>
+          </div>
+        </div>
+        <!-- SLOT 9: Office/operations photo — src="assets/images/office.jpg" -->
+        <div class="img-placeholder img-placeholder--dark" style="margin-top:36px;height:180px;"
+             aria-label="Image placeholder: Office / operations photo">Office / Operations Photo</div>
+      </div>
+      <div class="reveal reveal-d1">
+        <div class="contact__form">
+          <form id="theForm" novalidate>
+            <div class="form__row">
+              <div class="form__group"><label class="form__label" for="fname">First Name</label><input class="form__input" type="text" id="fname" name="fname" placeholder="John" required autocomplete="given-name"/></div>
+              <div class="form__group"><label class="form__label" for="lname">Last Name</label><input class="form__input" type="text" id="lname" name="lname" placeholder="Smith" required autocomplete="family-name"/></div>
+            </div>
+            <div class="form__group"><label class="form__label" for="email">Business Email</label><input class="form__input" type="email" id="email" name="email" placeholder="john@company.com" required autocomplete="email"/></div>
+            <div class="form__group"><label class="form__label" for="company">Company / Organisation</label><input class="form__input" type="text" id="company" name="company" placeholder="Your Organisation" autocomplete="organization"/></div>
+            <div class="form__group">
+              <label class="form__label" for="service">Service Interest</label>
+              <select class="form__select" id="service" name="service">
+                <option value="">Select a service area</option>
+                <option>Managed Service Delivery (MSD)</option>
+                <option>Finance &amp; Revenue Operations</option>
+                <option>Compliance &amp; Documentation Operations</option>
+                <option>Business Support &amp; Administrative Operations</option>
+                <option>Healthcare Revenue Cycle Management</option>
+                <option>Surveillance &amp; Remote Monitoring</option>
+                <option>Other / General Enquiry</option>
+              </select>
+            </div>
+            <div class="form__group"><label class="form__label" for="message">Tell Us About Your Requirements</label><textarea class="form__textarea" id="message" name="message" placeholder="Briefly describe your operational environment and what you're looking to achieve..."></textarea></div>
+            <button type="submit" class="btn btn-primary form__submit">Submit Enquiry →</button>
+            <p class="form__note">We respond within 1–2 business days.</p>
+          </form>
+          <div class="form__success" id="formSuccess" role="alert" aria-live="polite">
+            <div class="form__success-icon">✅</div>
+            <h3 class="form__success-title">Enquiry Received</h3>
+            <p class="form__success-text">Thank you. Our team will review your requirements and be in touch within 1–2 business days.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ FOOTER ════════════════════════════════════════════════════════ -->
+<footer class="footer" aria-label="Site footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <!-- SLOT 10: Footer logo (white) — src="assets/images/logo.svg" -->
+        <img src="assets/images/logo.svg" alt="SafeSenseTech" class="footer__logo-img"
+             onerror="this.style.display='none'" />
+        <div class="footer__brand-name">Safe<span>Sense</span>Tech</div>
+        <div class="footer__brand-sub">Services Pvt Ltd</div>
+        <p class="footer__brand-text">Structured surveillance and professionally managed offshore operations. Operational environments built for clarity, control, and measurable performance.</p>
+      </div>
+      <div>
+        <div class="footer__col-title">Navigation</div>
+        <ul class="footer__links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#industries">Industries</a></li>
+          <li><a href="#why">Why Choose Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Services</div>
+        <ul class="footer__links">
+          <li><a href="#services">Managed Service Delivery</a></li>
+          <li><a href="#services">Finance &amp; Revenue Operations</a></li>
+          <li><a href="#services">Compliance &amp; Documentation Ops</a></li>
+          <li><a href="#services">Healthcare Revenue Cycle Mgmt</a></li>
+          <li><a href="#services">Surveillance &amp; Remote Monitoring</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">&copy; 2025 SafeSenseTech Services Pvt Ltd. All rights reserved.</p>
+      <ul class="footer__legal">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  /* Navbar scroll */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40), {passive:true});
+
+  /* Mobile menu */
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  let menuOpen = false;
+  function setMenu(open) {
+    menuOpen = open;
+    burger.setAttribute('aria-expanded', open);
+    mobileMenu.classList.toggle('open', open);
+    const s = burger.querySelectorAll('span');
+    if (open) { s[0].style.transform='translateY(6.5px) rotate(45deg)'; s[1].style.opacity='0'; s[2].style.transform='translateY(-6.5px) rotate(-45deg)'; }
+    else { s.forEach(x=>{x.style.transform='';x.style.opacity='';}); }
+  }
+  burger.addEventListener('click', ()=>setMenu(!menuOpen));
+  document.querySelectorAll('.mob-link').forEach(l=>l.addEventListener('click',()=>setMenu(false)));
+
+  /* Scroll reveal */
+  const ro = new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target);}}),{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+  /* Contact form */
+  document.getElementById('theForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const fname = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    if (!fname) { document.getElementById('fname').focus(); return; }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('email').focus(); return; }
+    this.style.display = 'none';
+    document.getElementById('formSuccess').classList.add('show');
+  });
+</script>
+</body>
+</html>
